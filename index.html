@@ -270,7 +270,7 @@
       display: inline-flex;
     }
 
-    /* 4等分セグメントコントロール（見切れゼロ） */
+    /* 4等分セグメントコントロール */
     .tab-bar {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -548,7 +548,7 @@
       color: var(--danger);
     }
 
-    /* 空状態（ミニマル＆静謐） */
+    /* 空状態 */
     .empty-state {
       text-align: center;
       padding: 72px 24px;
@@ -1124,7 +1124,7 @@
     const TAG_RULES = [
       {
         tag: "ICT・AI・情報教育",
-        primaryWords: ["生成AI", "プログラミング", "情報教育", "情報活用能力", "ICT", "タブレット端末", "デジタル教科書", "1人1台端末", "タイピング", "マインクラフト", "MEXCBT", "CBT", "アカウント乗っ取り", "情報漏えい"],
+        primaryWords: ["生成AI", "プログラミング", "情報教育", "情報活用能力", "ICT", "タブレット端末", "デジタル教科書", "1人1台端末", "タイピング", "マインクラフト", "MEXCBT", "CBT", "アカウント乗っ取り", "情報漏えい", "ネット利用", "電子印鑑", "校務AI"],
         secondaryWords: ["AI", "パソコン", "デジタル", "端末", "ネット", "SNS", "情報", "JET", "ALT", "電子化", "LLM"]
       },
       {
@@ -1134,23 +1134,23 @@
       },
       {
         tag: "安全・防災・健康",
-        primaryWords: ["防災", "避難訓練", "熱中症", "食育", "学校給食", "給食費", "外来生物", "ハイイロゴケグモ", "感染症", "インフルエンザ", "麻しん", "はしか", "予防接種", "医療的ケア", "Jアラート", "水難事故", "登下校安全"],
+        primaryWords: ["防災", "避難訓練", "熱中症", "食育", "学校給食", "給食費", "外来生物", "ハイイロゴケグモ", "感染症", "インフルエンザ", "麻しん", "はしか", "予防接種", "医療的ケア", "Jアラート", "水難事故", "登下校安全", "学校安全", "災害時"],
         secondaryWords: ["安全", "災害", "保健", "健康", "給食", "事故", "交通", "地震", "大雨", "学級閉鎖", "水泳"]
       },
       {
         tag: "指導要領・学習指導",
-        primaryWords: ["学習指導要領", "カリキュラム", "授業時数", "探究学習", "主体的・対話的", "教科書検定", "全国学力調査", "学力テスト", "パフォーマンス課題", "QTAL", "ふるさと学習"],
+        primaryWords: ["学習指導要領", "カリキュラム", "授業時数", "探究学習", "主体的・対話的", "教科書検定", "全国学力調査", "学力テスト", "パフォーマンス課題", "QTAL", "ふるさと学習", "教育課程"],
         secondaryWords: ["授業", "読書", "絵本", "読み聞かせ", "図書室", "ビブリオバトル", "教科", "学習", "指導", "学級活動"]
       },
       {
         tag: "教員研修・制度改革",
-        primaryWords: ["教員採用", "教員免許", "働き方改革", "部活動地域移行", "部活動地域展開", "教員不足", "中教審", "有識者会議", "文部科学省", "教職員支援機構", "コミュニティ・スクール", "学校運営協議会", "共同学校事務室", "フラッグシップ", "社会教育士"],
+        primaryWords: ["教員採用", "教員免許", "働き方改革", "部活動地域移行", "部活動地域展開", "教員不足", "中教審", "有識者会議", "文部科学省", "教職員支援機構", "コミュニティ・スクール", "学校運営協議会", "共同学校事務室", "フラッグシップ", "社会教育士", "人事交流"],
         secondaryWords: ["教員", "研修", "制度", "改革", "文科相", "会議", "処遇", "給特法", "残業", "教育委員会"]
       },
       {
         tag: "地域・学校行事",
-        primaryWords: ["修学旅行", "運動会", "体育大会", "文化祭", "合唱コンクール", "卒業式", "入学式", "子ども食堂", "地域住民", "ボランティア", "こどもの城", "科学の祭典", "モルック", "アスリーチ", "出前授業"],
-        secondaryWords: ["行事", "地域", "交流", "大会", "試合", "イベント", "体験", "少年野球", "陸上", "表彰式", "美術館"]
+        primaryWords: ["修学旅行", "運動会", "体育大会", "文化祭", "合唱コンクール", "卒業式", "入学式", "子ども食堂", "地域住民", "ボランティア", "こどもの城", "科学の祭典", "モルック", "アスリーチ", "出前授業", "おでかけ美術館", "少年野球"],
+        secondaryWords: ["行事", "地域", "交流", "大会", "試合", "イベント", "体験", "陸上", "表彰式", "美術館", "子育て"]
       }
     ];
 
@@ -1181,6 +1181,7 @@
       return ["指導要領・学習指導"];
     }
 
+    // HTML形式のクリップボード内容から<a>タグのURLを保持してMarkdownリンクへ変換
     function convertHtmlToMarkdownLinks(html) {
       try {
         const parser = new DOMParser();
@@ -1203,6 +1204,7 @@
         doc.querySelectorAll("p, div, li, tr, h1, h2, h3, h4, h5, h6").forEach(el => {
           if (el.parentNode) {
             el.parentNode.insertBefore(document.createTextNode("\n"), el);
+            el.parentNode.insertBefore(document.createTextNode("\n"), el.nextSibling);
           }
         });
 
@@ -1212,6 +1214,40 @@
         console.warn("HTML conversion error:", e);
         return "";
       }
+    }
+
+    // クリップボードからHTML（リンク付き）を優先的に取得し、無ければプレーンテキストを取得
+    async function readClipboardWithLinks() {
+      if (navigator.clipboard && typeof navigator.clipboard.read === "function") {
+        try {
+          const clipItems = await navigator.clipboard.read();
+          for (const clipItem of clipItems) {
+            if (clipItem.types && clipItem.types.includes("text/html")) {
+              const htmlBlob = await clipItem.getType("text/html");
+              const html = await htmlBlob.text();
+              if (html && /<a\s+[^>]*href=/i.test(html)) {
+                const converted = convertHtmlToMarkdownLinks(html);
+                if (converted) return converted;
+              }
+            }
+          }
+          for (const clipItem of clipItems) {
+            if (clipItem.types && clipItem.types.includes("text/plain")) {
+              const textBlob = await clipItem.getType("text/plain");
+              const plain = await textBlob.text();
+              if (plain) return plain;
+            }
+          }
+        } catch (err) {
+          // read() 失敗時は下の readText() にフォールバック
+        }
+      }
+
+      if (navigator.clipboard && typeof navigator.clipboard.readText === "function") {
+        return await navigator.clipboard.readText();
+      }
+
+      throw new Error("Clipboard API unavailable");
     }
 
     function cleanSpacing(str) {
@@ -1254,13 +1290,17 @@
         .toLowerCase();
     }
 
-    function isDuplicateNews(candidate, existingList) {
+    function findExistingNews(candidate, existingList) {
       const cDate = normalizeCompareKey(candidate.date);
       const cTitle = normalizeCompareKey(candidate.title);
-      return existingList.some(ex =>
+      return existingList.find(ex =>
         normalizeCompareKey(ex.date) === cDate &&
         normalizeCompareKey(ex.title) === cTitle
       );
+    }
+
+    function hasUrl(text) {
+      return /https?:\/\//i.test(text || "");
     }
 
     function parseWeeklyNews(rawText) {
@@ -1458,34 +1498,61 @@
       });
     }
 
+    // 共通取り込み処理（重複スキップ＋URL未反映記事の自動リンク補完）
     async function processAndSaveNewsText(rawText) {
       const parsedItems = parseWeeklyNews(rawText);
       if (parsedItems.length === 0) {
-        return { parsedCount: 0, addedCount: 0, skippedCount: 0 };
+        return { parsedCount: 0, addedCount: 0, updatedCount: 0, skippedCount: 0 };
       }
 
-      const uniqueNewItems = [];
+      const itemsToSave = [];
+      const newlyAdded = [];
+      let updatedCount = 0;
       let skippedCount = 0;
 
       for (const item of parsedItems) {
-        if (isDuplicateNews(item, allNews) || isDuplicateNews(item, uniqueNewItems)) {
+        const existing = findExistingNews(item, allNews);
+        if (existing) {
+          // 既存記事にURLがなく、新しいデータにURLがある場合はリンク付き本文へ自動更新
+          if (!hasUrl(existing.content) && hasUrl(item.content)) {
+            existing.content = item.content;
+            existing.tags = item.tags;
+            itemsToSave.push(existing);
+            updatedCount++;
+          } else {
+            skippedCount++;
+          }
+        } else if (findExistingNews(item, newlyAdded)) {
           skippedCount++;
         } else {
-          uniqueNewItems.push(item);
+          newlyAdded.push(item);
+          itemsToSave.push(item);
         }
       }
 
-      if (uniqueNewItems.length > 0) {
-        await saveBatchNewsItems(uniqueNewItems);
-        allNews = sortNewsItems([...uniqueNewItems, ...allNews]);
+      if (itemsToSave.length > 0) {
+        await saveBatchNewsItems(itemsToSave);
+        if (newlyAdded.length > 0) {
+          allNews = sortNewsItems([...newlyAdded, ...allNews]);
+        }
         updateView();
       }
 
       return {
         parsedCount: parsedItems.length,
-        addedCount: uniqueNewItems.length,
+        addedCount: newlyAdded.length,
+        updatedCount,
         skippedCount
       };
+    }
+
+    function formatImportToast(result) {
+      const parts = [];
+      if (result.addedCount > 0) parts.push(`${result.addedCount}件登録`);
+      if (result.updatedCount > 0) parts.push(`${result.updatedCount}件のリンクを更新`);
+      if (result.skippedCount > 0 && parts.length > 0) parts.push(`重複${result.skippedCount}件スキップ`);
+      if (parts.length === 0) return `すべて登録済みです（重複${result.skippedCount}件）`;
+      return parts.join("・");
     }
 
     function openManualModal(prefillText = "") {
@@ -1637,15 +1704,10 @@
       updateView();
     });
 
-    // ワンタップ貼付登録
+    // ワンタップ貼付登録（HTMLリンクを優先取得）
     quickPasteBtn.addEventListener("click", async () => {
-      if (!navigator.clipboard || !navigator.clipboard.readText) {
-        openManualModal();
-        return;
-      }
-
       try {
-        const clipText = await navigator.clipboard.readText();
+        const clipText = await readClipboardWithLinks();
         if (!clipText || !clipText.trim()) {
           openManualModal();
           showToast("クリップボードが空です");
@@ -1659,13 +1721,7 @@
           return;
         }
 
-        if (result.addedCount > 0 && result.skippedCount > 0) {
-          showToast(`${result.addedCount}件登録（重複${result.skippedCount}件スキップ）`);
-        } else if (result.addedCount > 0) {
-          showToast(`${result.addedCount}件のニュースを登録しました`);
-        } else {
-          showToast(`すべて登録済みです（重複${result.skippedCount}件）`);
-        }
+        showToast(formatImportToast(result));
       } catch (err) {
         openManualModal();
       }
@@ -1726,7 +1782,7 @@
       if (!clipboardData) return;
 
       const html = clipboardData.getData("text/html");
-      if (html && (html.includes("<a ") || html.includes("<A ") || html.includes("href="))) {
+      if (html && /<a\s+[^>]*href=/i.test(html)) {
         const converted = convertHtmlToMarkdownLinks(html);
         if (converted) {
           e.preventDefault();
@@ -1754,13 +1810,7 @@
       }
 
       closeImport();
-      if (result.addedCount > 0 && result.skippedCount > 0) {
-        showToast(`${result.addedCount}件登録（重複${result.skippedCount}件スキップ）`);
-      } else if (result.addedCount > 0) {
-        showToast(`${result.addedCount}件のニュースを登録しました`);
-      } else {
-        showToast(`すべて登録済みです（重複${result.skippedCount}件）`);
-      }
+      showToast(formatImportToast(result));
     });
 
     // データ管理モーダル
